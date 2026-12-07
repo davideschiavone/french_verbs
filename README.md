@@ -2,6 +2,8 @@
 
 Simple app to review and exercise the conjugation of common French verbs in different tenses (without accents), available both as a Python CLI and as a mobile-friendly web app.
 
+**Live Web App:** https://davideschiavone.github.io/french_verbs/
+
 ## Architecture (Single Source of Truth)
 
 - `verbs.json` -- **Single source of truth** for all verbs, persons, tenses, verb categories, and tense rules. Edit this file to add or update verbs/rules for both the CLI and web app.
