@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>French Verbs Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>French Verbs</h1>
+        <span class="badge">No accents</span>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="Main modes">
+        <button id="tab-game" class="tab-btn active" role="tab" aria-selected="true">Game</button>
+        <button id="tab-ripassone" class="tab-btn" role="tab" aria-selected="false">Ripassone</button>
+      </nav>
+    </header>
+
+    <main id="app-content">
+      <div id="load-status" class="card status-card">Loading verbs...</div>
+
+      <!-- CONJUGATION GAME VIEW -->
+      <section id="view-game" class="view hidden" aria-labelledby="tab-game">
+        <div class="stats-bar">
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Remaining</span>
+            <span id="stat-remaining" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Errors</span>
+            <span id="stat-errors" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Answered</span>
+            <span id="stat-questions" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="prompt-meta">
+            <span id="prompt-tense" class="pill pill-accent"></span>
+            <span id="prompt-tag" class="pill"></span>
+          </div>
+          <div class="prompt-verb-row">
+            <span id="prompt-person" class="prompt-person"></span>
+            <span id="prompt-verb" class="prompt-verb"></span>
+          </div>
+          <p class="prompt-hint">Type the full form including pronoun (e.g. <code>je suis</code> or <code>j'ai</code>).</p>
+
+          <form id="quiz-form" class="quiz-form" autocomplete="off">
+            <input
+              id="quiz-input"
+              type="text"
+              placeholder="Your answer..."
+              autocapitalize="off"
+              autocorrect="off"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="done"
+              required
+            >
+            <button type="submit" class="btn btn-primary">Check</button>
+          </form>
+
+          <div id="quiz-feedback" class="feedback hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="btn-reset-game" class="btn btn-secondary" type="button">Reset Deck</button>
+        </div>
+      </section>
+
+      <!-- RIPASSONE VIEW -->
+      <section id="view-ripassone" class="view hidden" aria-labelledby="tab-ripassone">
+        <div class="sub-tabs" role="tablist" aria-label="Ripassone sections">
+          <button class="sub-tab active" data-sub="guided">Guided</button>
+          <button class="sub-tab" data-sub="rules">Rules</button>
+          <button class="sub-tab" data-sub="quick">Quick Ref</button>
+          <button class="sub-tab" data-sub="verbs">Verbs</button>
+        </div>
+
+        <div id="ripassone-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
