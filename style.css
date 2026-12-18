@@ -156,6 +156,36 @@ body {
   border: 1px solid var(--border);
 }
 
+/* Tense filter in Game */
+.tense-filter-card {
+  padding: 12px 14px;
+}
+
+.tense-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tense-filter-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tense-filter-summary {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.game-filter-row {
+  margin-bottom: 0;
+}
+
 /* Stats */
 .stats-bar {
   display: grid;
@@ -279,6 +309,123 @@ body {
 .feedback.err {
   background: var(--err-bg);
   color: var(--err-text);
+  font-weight: 500;
+}
+
+.feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.feedback-context {
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.feedback-compare {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.feedback-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-label {
+  min-width: 78px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ans-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+.ans-wrong {
+  background: var(--surface);
+  color: var(--err-text);
+  border: 1px solid var(--border);
+}
+
+.ans-right {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid transparent;
+}
+
+.feedback-recap {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.feedback-recap-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.feedback-recap-main {
+  margin: 0;
+}
+
+.feedback-verb-note {
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-weight: 500;
+}
+
+.feedback-details {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.feedback-details summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  user-select: none;
+}
+
+.feedback-details-body {
+  margin-top: 8px;
+}
+
+.feedback-details-body .rule-pre {
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.feedback-details-body .rule-list li {
+  font-size: 0.83rem;
 }
 
 .quiz-actions {

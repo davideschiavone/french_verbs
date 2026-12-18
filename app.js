@@ -10,6 +10,7 @@
     score: 0,
     errors: 0,
     questions: 0,
+    selectedTenses: [],
   };
 
   // Ripassone state
@@ -26,7 +27,28 @@
   const $ = (id) => document.getElementById(id);
 
   function normalizeInput(text) {
-    return text.trim().toLowerCase().split(/\s+/).join(" ");
+    return text
+      .replace(/[\u2018\u2019\u02bc`]/g, "'")
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .join(" ");
+  }
+
+  function stripSubjonctifQue(normText) {
+    if (normText.startsWith("que ")) return normText.slice(4);
+    if (normText.startsWith("qu'")) return normText.slice(3);
+    return normText;
+  }
+
+  function isCorrectAnswer(rawGuess, question) {
+    const guess = normalizeInput(rawGuess);
+    const expected = normalizeInput(question.answer);
+    if (guess === expected) return true;
+    if (question.tense === "subjonctif") {
+      return guess === stripSubjonctifQue(expected);
+    }
+    return false;
   }
 
   function shuffle(array) {
@@ -53,7 +75,8 @@
     const futWord = futJe.includes(" ") ? futJe.split(" ").pop() : futJe.slice(2);
     const futStem = futWord.slice(0, -2) + "-";
     const presentSample = `${v.present[0]} / ${v.present[3]} / ${v.present[5]}`;
-    return { verb, aux, pastPart, futStem, presentSample };
+    const subjSample = v.subjonctif ? `${v.subjonctif[0]} / ${v.subjonctif[3]}` : "";
+    return { verb, aux, pastPart, futStem, presentSample, subjSample };
   }
 
   function escapeHtml(str) {
@@ -66,10 +89,60 @@
 
   // ---------------- QUIZ MODE ----------------
 
+  function getActiveTenses() {
+    return quiz.selectedTenses.length > 0 ? quiz.selectedTenses : DATA.tenses;
+  }
+
+  function renderTenseFilter() {
+    const container = $("game-tense-chips");
+    const summary = $("tense-filter-summary");
+    const activeTenses = getActiveTenses();
+    const isAll = activeTenses.length === DATA.tenses.length;
+
+    summary.textContent = isAll
+      ? `All ${DATA.tenses.length} active (tap to filter)`
+      : `${activeTenses.length} / ${DATA.tenses.length} active (tap more to combine)`;
+
+    const allChip = `<button type="button" class="chip ${isAll ? "active" : ""}" data-game-tense="all" aria-pressed="${isAll}">All</button>`;
+    const tenseChips = DATA.tenses
+      .map((tense) => {
+        const isActive = !isAll && activeTenses.includes(tense);
+        const prefix = isActive ? "&#10003; " : "";
+        return `<button type="button" class="chip ${isActive ? "active" : ""}" data-game-tense="${escapeHtml(tense)}" aria-pressed="${isActive}">${prefix}${escapeHtml(tense)}</button>`;
+      })
+      .join("");
+
+    container.innerHTML = allChip + tenseChips;
+
+    container.querySelectorAll("[data-game-tense]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.gameTense;
+        const currentlyAll = getActiveTenses().length === DATA.tenses.length;
+
+        if (target === "all") {
+          if (currentlyAll) return;
+          quiz.selectedTenses = [...DATA.tenses];
+        } else if (currentlyAll) {
+          quiz.selectedTenses = [target];
+        } else if (quiz.selectedTenses.includes(target)) {
+          const remaining = quiz.selectedTenses.filter((t) => t !== target);
+          quiz.selectedTenses = remaining.length > 0 ? remaining : [...DATA.tenses];
+        } else {
+          const nextSet = new Set([...quiz.selectedTenses, target]);
+          quiz.selectedTenses = DATA.tenses.filter((t) => nextSet.has(t));
+        }
+
+        renderTenseFilter();
+        resetGame();
+      });
+    });
+  }
+
   function buildDeck() {
     const deck = [];
+    const activeTenses = getActiveTenses();
     for (const verb of Object.keys(DATA.verbs)) {
-      for (const tense of DATA.tenses) {
+      for (const tense of activeTenses) {
         DATA.persons.forEach((person, idx) => {
           deck.push({
             verb,
@@ -111,10 +184,78 @@
     $("stat-questions").textContent = quiz.questions;
   }
 
-  function showFeedback(isOk, message) {
+  function getSpecificVerbNote(question) {
+    const { verb, tense } = question;
+    const rule = DATA.tense_rules[tense];
+    if (rule && rule.verb_notes && rule.verb_notes[verb]) {
+      return rule.verb_notes[verb];
+    }
+    const v = DATA.verbs[verb];
+    if (tense === "imparfait") {
+      return `'${verb}' is regular here: from '${v.present[3]}' -> drop -ons, add imparfait ending.`;
+    }
+    if (tense === "passe compose") {
+      const pp = v["passe compose"][2].split(" ").pop();
+      return `'${verb}' uses regular avoir + past participle '${pp}'.`;
+    }
+    if (tense === "futur simple" || tense === "conditionnel") {
+      const stem = getVerbSummaryRow(verb).futStem;
+      return `'${verb}' uses regular stem '${stem}' + ${tense} ending.`;
+    }
+    if (tense === "subjonctif") {
+      return `'${verb}' follows the regular rule from '${v.present[5]}' (boot) and '${v.present[3]}' (nous/vous).`;
+    }
+    if (tense === "present") {
+      const group = verb.endsWith("ir") ? "-ir" : "-er";
+      return `'${verb}' follows regular ${group} present endings.`;
+    }
+    return "";
+  }
+
+  function showOkFeedback(message) {
     const el = $("quiz-feedback");
     el.textContent = message;
-    el.className = `feedback ${isOk ? "ok" : "err"}`;
+    el.className = "feedback ok";
+  }
+
+  function showErrorFeedback(question, rawUserAnswer) {
+    const el = $("quiz-feedback");
+    const rule = DATA.tense_rules[question.tense];
+    const recap = rule.recap || rule.formation.join(" ");
+    const verbNote = getSpecificVerbNote(question);
+    const cleanedInput = rawUserAnswer.trim();
+
+    el.innerHTML = `
+      <div class="feedback-head">
+        <span>Wrong!</span>
+        <span class="feedback-context">${escapeHtml(question.person)} + ${escapeHtml(question.verb)} (${escapeHtml(question.tense)})</span>
+      </div>
+      <div class="feedback-compare">
+        <div class="feedback-row">
+          <span class="feedback-label">You wrote</span>
+          <code class="ans-chip ans-wrong">${escapeHtml(cleanedInput)}</code>
+        </div>
+        <div class="feedback-row">
+          <span class="feedback-label">Correct</span>
+          <code class="ans-chip ans-right">${escapeHtml(question.answer)}</code>
+        </div>
+      </div>
+      <div class="feedback-recap">
+        <div class="feedback-recap-title">Rule recap &mdash; ${escapeHtml(question.tense)}</div>
+        <p class="feedback-recap-main">${escapeHtml(recap)}</p>
+        ${verbNote ? `<p class="feedback-verb-note"><strong>${escapeHtml(question.verb)}:</strong> ${escapeHtml(verbNote)}</p>` : ""}
+        <details class="feedback-details">
+          <summary>Full ${escapeHtml(question.tense)} rule &amp; tips</summary>
+          <div class="feedback-details-body">
+            <pre class="rule-pre">${escapeHtml(rule.formation.join("\n"))}</pre>
+            <ul class="rule-list">
+              ${rule.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+          </div>
+        </details>
+      </div>
+    `;
+    el.className = "feedback err";
   }
 
   function hideFeedback() {
@@ -124,22 +265,15 @@
   }
 
   function nextQuestion() {
-    if (quiz.deck.length === 0) {
-      showFeedback(
-        true,
-        `Deck completed! Final score: ${quiz.score} (${quiz.errors} errors out of ${quiz.questions} questions). Deck reloaded!`
-      );
-      quiz.deck = buildDeck();
-      quiz.score = 0;
-      quiz.errors = 0;
-      quiz.questions = 0;
-    }
-
     quiz.current = quiz.deck.pop();
+    const isSubj = quiz.current.tense === "subjonctif";
     $("prompt-tense").textContent = quiz.current.tense;
     $("prompt-tag").textContent = getVerbTag(quiz.current.verb);
-    $("prompt-person").textContent = quiz.current.person;
+    $("prompt-person").textContent = isSubj ? `(que) ${quiz.current.person}` : quiz.current.person;
     $("prompt-verb").textContent = quiz.current.verb;
+    $("prompt-hint").innerHTML = isSubj
+      ? "Type full form with pronoun &mdash; <code>que</code> / <code>qu'</code> is optional (e.g. <code>que je sois</code> or <code>je sois</code>)."
+      : "Type the full form including pronoun (e.g. <code>je suis</code> or <code>j'ai</code>).";
 
     const input = $("quiz-input");
     input.value = "";
@@ -151,18 +285,29 @@
     e.preventDefault();
     if (!quiz.current) return;
 
-    const guess = normalizeInput($("quiz-input").value);
-    if (!guess) return;
+    const rawGuess = $("quiz-input").value;
+    if (!normalizeInput(rawGuess)) return;
 
+    const answered = quiz.current;
     quiz.questions += 1;
-    if (guess === normalizeInput(quiz.current.answer)) {
+    if (isCorrectAnswer(rawGuess, answered)) {
       quiz.score += 1;
-      showFeedback(true, `Correct! ${quiz.current.answer}`);
+      if (quiz.deck.length === 0) {
+        showOkFeedback(
+          `Correct! ${answered.answer} — Deck completed! Final score: ${quiz.score} (${quiz.errors} errors out of ${quiz.questions} questions). Deck reloaded!`
+        );
+        quiz.deck = buildDeck();
+        quiz.score = 0;
+        quiz.errors = 0;
+        quiz.questions = 0;
+      } else {
+        showOkFeedback(`Correct! ${answered.answer}`);
+      }
     } else {
       quiz.score -= 1;
       quiz.errors += 1;
-      showFeedback(false, `Wrong! Correct answer: ${quiz.current.answer}`);
-      reinsertQuestion(quiz.deck, quiz.current);
+      showErrorFeedback(answered, rawGuess);
+      reinsertQuestion(quiz.deck, answered);
     }
 
     nextQuestion();
@@ -238,6 +383,7 @@
             <td>${escapeHtml(r.pastPart)}</td>
             <td><code>${escapeHtml(r.futStem)}</code></td>
             <td>${escapeHtml(r.presentSample)}</td>
+            <td>${escapeHtml(r.subjSample)}</td>
           </tr>
         `;
       })
@@ -256,6 +402,7 @@
                 <th>Past Part.</th>
                 <th>Futur/Cond</th>
                 <th>Present (je / nous / ils)</th>
+                <th>Subjonctif (je / nous)</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
@@ -425,7 +572,9 @@
     }
 
     $("load-status").classList.add("hidden");
+    quiz.selectedTenses = [...DATA.tenses];
     ripassone.guidedSteps = buildGuidedSteps();
+    renderTenseFilter();
 
     $("tab-game").addEventListener("click", () => setMainTab("game"));
     $("tab-ripassone").addEventListener("click", () => setMainTab("ripassone"));

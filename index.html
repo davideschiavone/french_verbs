@@ -24,6 +24,14 @@
 
       <!-- CONJUGATION GAME VIEW -->
       <section id="view-game" class="view hidden" aria-labelledby="tab-game">
+        <div class="card tense-filter-card">
+          <div class="tense-filter-header">
+            <span class="tense-filter-title">Temps</span>
+            <span id="tense-filter-summary" class="tense-filter-summary">All tenses</span>
+          </div>
+          <div id="game-tense-chips" class="filter-row game-filter-row" role="group" aria-label="Select tenses to practice"></div>
+        </div>
+
         <div class="stats-bar">
           <div class="stat">
             <span class="stat-label">Score</span>
@@ -52,7 +60,7 @@
             <span id="prompt-person" class="prompt-person"></span>
             <span id="prompt-verb" class="prompt-verb"></span>
           </div>
-          <p class="prompt-hint">Type the full form including pronoun (e.g. <code>je suis</code> or <code>j'ai</code>).</p>
+          <p id="prompt-hint" class="prompt-hint">Type the full form including pronoun (e.g. <code>je suis</code> or <code>j'ai</code>).</p>
 
           <form id="quiz-form" class="quiz-form" autocomplete="off">
             <input

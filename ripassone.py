@@ -40,25 +40,36 @@ def print_verb_table(data, verb):
     tag = get_verb_tag(data, verb)
     print_header(f"VERB: {verb.upper()}  [{tag}]")
 
-    groups = [
-        ("present", "imparfait", "passe compose"),
-        ("futur simple", "conditionnel"),
+    preferred_order = [
+        "present",
+        "imparfait",
+        "passe compose",
+        "futur simple",
+        "conditionnel",
+        "subjonctif",
     ]
+    ordered_tenses = [t for t in preferred_order if t in verb_data] + [
+        t for t in data["tenses"] if t not in preferred_order and t in verb_data
+    ]
+    groups = [ordered_tenses[i : i + 3] for i in range(0, len(ordered_tenses), 3)]
     for group in groups:
-        header = f"{'person':<8}" + "".join(f"{t:<22}" for t in group)
+        header = f"{'person':<8}" + "".join(f"{t:<23}" for t in group)
         print(header)
         print("-" * len(header))
         for idx, person in enumerate(persons):
-            row = f"{person:<8}" + "".join(f"{verb_data[t][idx]:<22}" for t in group)
+            row = f"{person:<8}" + "".join(f"{verb_data[t][idx]:<23}" for t in group)
             print(row)
         print()
 
 
 def print_quick_reference(data):
-    print_header("QUICK REFERENCE: ALL VERBS (AUXILIARY, PAST PART., FUTUR STEM)")
-    header = f"{'Verb':<13}{'Aux':<7}{'Past Part.':<12}{'Futur/Cond':<14}{'Present (je / nous / ils)'}"
+    print_header("QUICK REFERENCE: ALL VERBS (AUX, PAST PART., FUTUR, PRESENT, SUBJONCTIF)")
+    header = (
+        f"{'Verb':<13}{'Aux':<7}{'Past Part.':<12}{'Futur/Cond':<13}"
+        f"{'Present (je / nous / ils)':<36}{'Subjonctif (je / nous)'}"
+    )
     print(header)
-    print("-" * 78)
+    print("-" * len(header))
     for verb, verb_data in data["verbs"].items():
         pc_je = verb_data["passe compose"][0]
         aux = "etre" if pc_je.startswith("je suis ") else "avoir"
@@ -67,7 +78,12 @@ def print_quick_reference(data):
         fut_word = fut_je.split()[-1] if " " in fut_je else fut_je[2:]
         fut_stem = fut_word[:-2] + "-"
         pres_sample = f"{verb_data['present'][0]} / {verb_data['present'][3]} / {verb_data['present'][5]}"
-        print(f"{verb:<13}{aux:<7}{past_part:<12}{fut_stem:<14}{pres_sample}")
+        subj_sample = (
+            f"{verb_data['subjonctif'][0]} / {verb_data['subjonctif'][3]}"
+            if "subjonctif" in verb_data
+            else ""
+        )
+        print(f"{verb:<13}{aux:<7}{past_part:<12}{fut_stem:<13}{pres_sample:<36}{subj_sample}")
     print()
 
 
@@ -169,7 +185,7 @@ def ripassone_verbs_menu(data):
 
 def ripassone_guided(data):
     print_header("GUIDED RIPASSONE - FULL REFRESHER")
-    print("Part 1: Tense rules (all 5 tenses)")
+    print(f"Part 1: Tense rules (all {len(data['tenses'])} tenses)")
     print("Part 2: Quick reference table of all verbs")
     print("Part 3: Conjugation tables by verb group")
     if not pause_or_quit("\nPress Enter to start (or 'q' to cancel): "):

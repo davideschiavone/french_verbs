@@ -13,7 +13,7 @@ Simple app to review and exercise the conjugation of common French verbs in diff
 
 ## Modes
 
-1. **Conjugation Game**: Quiz yourself on all verbs, persons, and tenses. Missed questions come back shortly after for extra practice.
+1. **Conjugation Game**: Quiz yourself on all verbs and persons across all tenses (including `subjonctif`) or a selected subset of tenses. Missed questions show what you wrote alongside the correct answer and a rule recap, and come back shortly after for extra practice.
 2. **Ripassone**: Refresher mode with a guided walkthrough, tense rules & endings cheat sheet, quick reference summary table, and full verb conjugation tables.
 
 ## Run in Terminal (Python)

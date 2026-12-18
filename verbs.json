@@ -12,7 +12,8 @@
     "futur simple",
     "passe compose",
     "imparfait",
-    "conditionnel"
+    "conditionnel",
+    "subjonctif"
   ],
   "categories": {
     "Auxiliaries": [
@@ -69,7 +70,31 @@
         "Watch out for irregular 'vous' forms: vous etes, vous faites, vous dites.",
         "Watch out for irregular 'ils' forms: ils sont, ils ont, ils vont, ils font.",
         "Modal verbs (pouvoir, vouloir, devoir) change stem in singular vs nous/vous."
-      ]
+      ],
+      "recap": "Regular -er: drop -er, add -e, -es, -e, -ons, -ez, -ent. Regular -ir: drop -ir, add -is, -is, -it, -issons, -issez, -issent. Elision: je -> j' before a vowel.",
+      "verb_notes": {
+        "etre": "Irregular: je suis, tu es, il est, nous sommes, vous etes, ils sont.",
+        "avoir": "Irregular: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
+        "aller": "Irregular: je vais, tu vas, il va, nous allons, vous allez, ils vont.",
+        "faire": "Irregular (watch vous/ils!): je fais, tu fais, il fait, nous faisons, vous faites, ils font.",
+        "dire": "Irregular 'vous' form: je dis, tu dis, il dit, nous disons, vous dites, ils disent.",
+        "venir": "2-stem irregular: viens, viens, vient | venons, venez | viennent.",
+        "prendre": "Drop 'd' in plural, double 'n' in ils: prends, prends, prend | prenons, prenez | prennent.",
+        "comprendre": "Like prendre: comprends, comprends, comprend | comprenons, comprenez | comprennent.",
+        "partir": "Drop 't' in singular: pars, pars, part | partons, partez, partent.",
+        "voir": "y in nous/vous: vois, vois, voit | voyons, voyez | voient.",
+        "croire": "y in nous/vous: crois, crois, croit | croyons, croyez | croient.",
+        "pouvoir": "-x in je/tu: peux, peux, peut | pouvons, pouvez | peuvent.",
+        "vouloir": "-x in je/tu: veux, veux, veut | voulons, voulez | veulent.",
+        "devoir": "Stem change: dois, dois, doit | devons, devez | doivent.",
+        "savoir": "Stem change: sais, sais, sait | savons, savez, savent.",
+        "lire": "Stem lis- in plural: lis, lis, lit | lisons, lisez, lisent.",
+        "ecrire": "Add 'v' in plural (and j' before vowel): j'ecris, tu ecris, il ecrit | ecrivons, ecrivez, ecrivent.",
+        "mettre": "Single 't' in singular, double 'tt' in plural: mets, mets, met | mettons, mettez, mettent.",
+        "manger": "-ger verb: keep 'e' before 'o' in nous -> nous mangeons.",
+        "aimer": "Regular -er with elision on je -> j'aime.",
+        "ecouter": "Regular -er with elision on je -> j'ecoute."
+      }
     },
     "imparfait": {
       "title": "IMPARFAIT (Imperfect / ongoing past)",
@@ -85,7 +110,16 @@
         "ONLY ONE irregular stem in the entire language: etre -> et- (j'etais, nous etions).",
         "For -ger verbs (manger): keep 'e' before 'a' (je mangeais, ils mangeaient), drop before 'i' (nous mangions, vous mangiez).",
         "Pronunciation tip: -ais, -ais, -ait, -aient all sound the same."
-      ]
+      ],
+      "recap": "Take the 'nous' form of the present, drop -ons, and add: -ais, -ais, -ait, -ions, -iez, -aient.",
+      "verb_notes": {
+        "etre": "The ONLY irregular stem in imparfait: et- (j'etais, tu etais, il etait, nous etions, vous etiez, ils etaient).",
+        "manger": "-ger verb: keep 'e' before 'a' (je mangeais, ils mangeaient), drop 'e' before 'i' (nous mangions, vous mangiez).",
+        "voir": "From 'nous voyons' -> stem voy-: watch y+i in nous voyions, vous voyiez!",
+        "croire": "From 'nous croyons' -> stem croy-: watch y+i in nous croyions, vous croyiez!",
+        "finir": "From 'nous finissons' -> stem finiss- (je finissais, nous finissions).",
+        "faire": "From 'nous faisons' -> stem fais- (je faisais, nous faisions)."
+      }
     },
     "passe compose": {
       "title": "PASSE COMPOSE (Completed past)",
@@ -102,7 +136,29 @@
         "Verbs of movement/state use 'etre' and agree with the subject (+s for nous/vous/ils here).",
         "Verbs using 'etre' in this app: aller (alle), venir (venu), partir (parti), rentrer (rentre).",
         "Key irregular past participles: etre->ete, avoir->eu, faire->fait, dire->dit, ecrire->ecrit, prendre->pris, comprendre->compris, mettre->mis, voir->vu, pouvoir->pu, vouloir->voulu, savoir->su, devoir->du, lire->lu, croire->cru, venir->venu."
-      ]
+      ],
+      "recap": "Present of auxiliary (avoir or etre) + past participle (regular: -er -> -e, -ir -> -i, -re -> -u). Verbs with 'etre' add -s in plural (nous/vous/ils).",
+      "verb_notes": {
+        "etre": "Uses auxiliary AVOIR + irregular past participle 'ete' (j'ai ete, nous avons ete).",
+        "avoir": "Uses auxiliary AVOIR + irregular past participle 'eu' (j'ai eu, nous avons eu).",
+        "aller": "Movement verb -> uses ETRE + 'alle' (+s in plural: je suis alle, nous sommes alles).",
+        "venir": "Movement verb -> uses ETRE + irregular 'venu' (+s in plural: je suis venu, nous sommes venus).",
+        "partir": "Movement verb -> uses ETRE + 'parti' (+s in plural: je suis parti, nous sommes partis).",
+        "rentrer": "Movement verb -> uses ETRE + 'rentre' (+s in plural: je suis rentre, nous sommes rentres).",
+        "faire": "Uses AVOIR + irregular past participle 'fait' (j'ai fait).",
+        "dire": "Uses AVOIR + irregular past participle 'dit' (j'ai dit).",
+        "ecrire": "Uses AVOIR + irregular past participle 'ecrit' (j'ai ecrit).",
+        "prendre": "Uses AVOIR + irregular past participle 'pris' (j'ai pris).",
+        "comprendre": "Uses AVOIR + irregular past participle 'compris' (j'ai compris).",
+        "mettre": "Uses AVOIR + irregular past participle 'mis' (j'ai mis).",
+        "voir": "Uses AVOIR + irregular past participle 'vu' (j'ai vu).",
+        "pouvoir": "Uses AVOIR + irregular past participle 'pu' (j'ai pu).",
+        "vouloir": "Uses AVOIR + irregular past participle 'voulu' (j'ai voulu).",
+        "savoir": "Uses AVOIR + irregular past participle 'su' (j'ai su).",
+        "devoir": "Uses AVOIR + irregular past participle 'du' (j'ai du).",
+        "lire": "Uses AVOIR + irregular past participle 'lu' (j'ai lu).",
+        "croire": "Uses AVOIR + irregular past participle 'cru' (j'ai cru)."
+      }
     },
     "futur simple": {
       "title": "FUTUR SIMPLE (Simple future)",
@@ -119,7 +175,20 @@
         "  etre -> ser-       avoir -> aur-      aller -> ir-       faire -> fer-",
         "  venir -> viendr-   voir -> verr-      pouvoir -> pourr-  vouloir -> voudr-",
         "  savoir -> saur-    devoir -> devr-"
-      ]
+      ],
+      "recap": "Future stem (always ends in 'r') + endings: -ai, -as, -a, -ons, -ez, -ont. Regular -er/-ir use full infinitive; -re drops final -e.",
+      "verb_notes": {
+        "etre": "Irregular future stem: ser- (je serai, nous serons).",
+        "avoir": "Irregular future stem: aur- (j'aurai, nous aurons).",
+        "aller": "Irregular future stem: ir- (j'irai, nous irons).",
+        "faire": "Irregular future stem: fer- (je ferai, nous ferons).",
+        "venir": "Irregular future stem: viendr- (je viendrai, nous viendrons).",
+        "voir": "Irregular future stem (double r): verr- (je verrai, nous verrons).",
+        "pouvoir": "Irregular future stem (double r): pourr- (je pourrai, nous pourrons).",
+        "vouloir": "Irregular future stem: voudr- (je voudrai, nous voudrons).",
+        "savoir": "Irregular future stem: saur- (je saurai, nous saurons).",
+        "devoir": "Irregular future stem: devr- (je devrai, nous devrons)."
+      }
     },
     "conditionnel": {
       "title": "CONDITIONNEL (Conditional / 'would')",
@@ -135,7 +204,58 @@
       "tips": [
         "No new irregular stems to memorize! Every irregular stem is identical to futur simple.",
         "Watch the difference in 'je': futur ends in -ai (je ferai), conditionnel ends in -ais (je ferais)."
-      ]
+      ],
+      "recap": "Futur simple stem (always ends in 'r') + imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient.",
+      "verb_notes": {
+        "etre": "Irregular stem (same as futur): ser- (je serais, nous serions).",
+        "avoir": "Irregular stem (same as futur): aur- (j'aurais, nous aurions).",
+        "aller": "Irregular stem (same as futur): ir- (j'irais, nous irions).",
+        "faire": "Irregular stem (same as futur): fer- (je ferais, nous ferions).",
+        "venir": "Irregular stem (same as futur): viendr- (je viendrais, nous viendrions).",
+        "voir": "Irregular stem (same as futur, double r): verr- (je verrais, nous verrions).",
+        "pouvoir": "Irregular stem (same as futur, double r): pourr- (je pourrais, nous pourrions).",
+        "vouloir": "Irregular stem (same as futur): voudr- (je voudrais, nous voudrions).",
+        "savoir": "Irregular stem (same as futur): saur- (je saurais, nous saurions).",
+        "devoir": "Irregular stem (same as futur): devr- (je devrais, nous devrions)."
+      }
+    },
+    "subjonctif": {
+      "title": "SUBJONCTIF (Present subjunctive)",
+      "usage": "Necessity, wishes, emotions, doubt, or purpose after 'que' ('il faut que...', 'je veux que...', 'bien que...').",
+      "formation": [
+        "Standard 2-stem rule (works for all regular and most irregular verbs):",
+        "  1. je, tu, il, ils ('the boot'): take 'ils' in present, drop '-ent', add: -e, -es, -e, -ent.",
+        "  2. nous, vous: take 'nous' in present, drop '-ons', add: -ions, -iez (same as imparfait!).",
+        "Examples:",
+        "  aimer   -> ils aiment / nous aimons   -> que j'aime, que nous aimions",
+        "  finir   -> ils finissent              -> que je finisse, que nous finissions",
+        "  prendre -> ils prennent / nous prenons -> que je prenne, que nous prenions",
+        "Prefix: preceded by 'que' (elides to \"qu'\" before il/ils: qu'il soit, qu'ils aillent)."
+      ],
+      "tips": [
+        "In the quiz, answers both with 'que' (que je sois, qu'il aille) and without 'que' (je sois, il aille) are accepted.",
+        "Irregular etre: que je sois, tu sois, qu'il soit, nous soyons (no i!), vous soyez, qu'ils soient.",
+        "Irregular avoir: que j'aie, tu aies, qu'il ait (-t!), nous ayons (no i!), vous ayez, qu'ils aient.",
+        "2-stem irregulars: aller -> boot aill- | nous allions, vous alliez; vouloir -> boot veuill- | nous voulions, vous vouliez.",
+        "1-stem irregulars (all 6 persons): faire -> fass-, pouvoir -> puiss-, savoir -> sach-."
+      ],
+      "recap": "je/tu/il/ils: 'ils' present stem + (-e, -es, -e, -ent). nous/vous: 'nous' present stem + (-ions, -iez). Preceded by 'que' (qu' before il/ils).",
+      "verb_notes": {
+        "etre": "Irregular subjonctif: que je sois, tu sois, qu'il soit, nous soyons (no i!), vous soyez, qu'ils soient.",
+        "avoir": "Irregular subjonctif: que j'aie, tu aies, qu'il ait (-t!), nous ayons (no i!), vous ayez, qu'ils aient.",
+        "aller": "2-stem irregular subjonctif: boot aill- (que j'aille... qu'ils aillent) | nous allions, vous alliez.",
+        "vouloir": "2-stem irregular subjonctif: boot veuill- (que je veuille... qu'ils veuillent) | nous voulions, vous vouliez.",
+        "faire": "Irregular stem fass- for ALL 6 persons (que je fasse, que nous fassions).",
+        "pouvoir": "Irregular stem puiss- for ALL 6 persons (que je puisse, que nous puissions).",
+        "savoir": "Irregular stem sach- for ALL 6 persons (que je sache, que nous sachions).",
+        "venir": "2 stems from present: ils viennent -> vienn- (que je vienne) | nous venons -> ven- (que nous venions).",
+        "prendre": "2 stems from present: ils prennent -> prenn- (que je prenne) | nous prenons -> pren- (que nous prenions).",
+        "comprendre": "2 stems from present: ils comprennent -> comprenn- (que je comprenne) | nous comprenons -> compren- (que nous comprenions).",
+        "devoir": "2 stems from present: ils doivent -> doiv- (que je doive) | nous devons -> dev- (que nous devions).",
+        "voir": "2 stems from present: ils voient -> voi- (que je voie) | nous voyons -> voy- (que nous voyions, watch y+i!).",
+        "croire": "2 stems from present: ils croient -> croi- (que je croie) | nous croyons -> croy- (que nous croyions, watch y+i!).",
+        "manger": "Drop 'e' before 'i' in nous/vous: que je mange, que nous mangions, que vous mangiez."
+      }
     }
   },
   "verbs": {
@@ -179,6 +299,14 @@
         "nous serions",
         "vous seriez",
         "ils seraient"
+      ],
+      "subjonctif": [
+        "que je sois",
+        "que tu sois",
+        "qu'il soit",
+        "que nous soyons",
+        "que vous soyez",
+        "qu'ils soient"
       ]
     },
     "avoir": {
@@ -221,6 +349,14 @@
         "nous aurions",
         "vous auriez",
         "ils auraient"
+      ],
+      "subjonctif": [
+        "que j'aie",
+        "que tu aies",
+        "qu'il ait",
+        "que nous ayons",
+        "que vous ayez",
+        "qu'ils aient"
       ]
     },
     "aller": {
@@ -263,6 +399,14 @@
         "nous irions",
         "vous iriez",
         "ils iraient"
+      ],
+      "subjonctif": [
+        "que j'aille",
+        "que tu ailles",
+        "qu'il aille",
+        "que nous allions",
+        "que vous alliez",
+        "qu'ils aillent"
       ]
     },
     "venir": {
@@ -305,6 +449,14 @@
         "nous viendrions",
         "vous viendriez",
         "ils viendraient"
+      ],
+      "subjonctif": [
+        "que je vienne",
+        "que tu viennes",
+        "qu'il vienne",
+        "que nous venions",
+        "que vous veniez",
+        "qu'ils viennent"
       ]
     },
     "prendre": {
@@ -347,6 +499,14 @@
         "nous prendrions",
         "vous prendriez",
         "ils prendraient"
+      ],
+      "subjonctif": [
+        "que je prenne",
+        "que tu prennes",
+        "qu'il prenne",
+        "que nous prenions",
+        "que vous preniez",
+        "qu'ils prennent"
       ]
     },
     "partir": {
@@ -389,6 +549,14 @@
         "nous partirions",
         "vous partiriez",
         "ils partiraient"
+      ],
+      "subjonctif": [
+        "que je parte",
+        "que tu partes",
+        "qu'il parte",
+        "que nous partions",
+        "que vous partiez",
+        "qu'ils partent"
       ]
     },
     "voir": {
@@ -431,6 +599,14 @@
         "nous verrions",
         "vous verriez",
         "ils verraient"
+      ],
+      "subjonctif": [
+        "que je voie",
+        "que tu voies",
+        "qu'il voie",
+        "que nous voyions",
+        "que vous voyiez",
+        "qu'ils voient"
       ]
     },
     "faire": {
@@ -473,6 +649,14 @@
         "nous ferions",
         "vous feriez",
         "ils feraient"
+      ],
+      "subjonctif": [
+        "que je fasse",
+        "que tu fasses",
+        "qu'il fasse",
+        "que nous fassions",
+        "que vous fassiez",
+        "qu'ils fassent"
       ]
     },
     "dire": {
@@ -515,6 +699,14 @@
         "nous dirions",
         "vous diriez",
         "ils diraient"
+      ],
+      "subjonctif": [
+        "que je dise",
+        "que tu dises",
+        "qu'il dise",
+        "que nous disions",
+        "que vous disiez",
+        "qu'ils disent"
       ]
     },
     "pouvoir": {
@@ -557,6 +749,14 @@
         "nous pourrions",
         "vous pourriez",
         "ils pourraient"
+      ],
+      "subjonctif": [
+        "que je puisse",
+        "que tu puisses",
+        "qu'il puisse",
+        "que nous puissions",
+        "que vous puissiez",
+        "qu'ils puissent"
       ]
     },
     "vouloir": {
@@ -599,6 +799,14 @@
         "nous voudrions",
         "vous voudriez",
         "ils voudraient"
+      ],
+      "subjonctif": [
+        "que je veuille",
+        "que tu veuilles",
+        "qu'il veuille",
+        "que nous voulions",
+        "que vous vouliez",
+        "qu'ils veuillent"
       ]
     },
     "savoir": {
@@ -641,6 +849,14 @@
         "nous saurions",
         "vous sauriez",
         "ils sauraient"
+      ],
+      "subjonctif": [
+        "que je sache",
+        "que tu saches",
+        "qu'il sache",
+        "que nous sachions",
+        "que vous sachiez",
+        "qu'ils sachent"
       ]
     },
     "rentrer": {
@@ -683,6 +899,14 @@
         "nous rentrerions",
         "vous rentreriez",
         "ils rentreraient"
+      ],
+      "subjonctif": [
+        "que je rentre",
+        "que tu rentres",
+        "qu'il rentre",
+        "que nous rentrions",
+        "que vous rentriez",
+        "qu'ils rentrent"
       ]
     },
     "manger": {
@@ -725,6 +949,14 @@
         "nous mangerions",
         "vous mangeriez",
         "ils mangeraient"
+      ],
+      "subjonctif": [
+        "que je mange",
+        "que tu manges",
+        "qu'il mange",
+        "que nous mangions",
+        "que vous mangiez",
+        "qu'ils mangent"
       ]
     },
     "aimer": {
@@ -767,6 +999,14 @@
         "nous aimerions",
         "vous aimeriez",
         "ils aimeraient"
+      ],
+      "subjonctif": [
+        "que j'aime",
+        "que tu aimes",
+        "qu'il aime",
+        "que nous aimions",
+        "que vous aimiez",
+        "qu'ils aiment"
       ]
     },
     "finir": {
@@ -809,6 +1049,14 @@
         "nous finirions",
         "vous finiriez",
         "ils finiraient"
+      ],
+      "subjonctif": [
+        "que je finisse",
+        "que tu finisses",
+        "qu'il finisse",
+        "que nous finissions",
+        "que vous finissiez",
+        "qu'ils finissent"
       ]
     },
     "devoir": {
@@ -851,6 +1099,14 @@
         "nous devrions",
         "vous devriez",
         "ils devraient"
+      ],
+      "subjonctif": [
+        "que je doive",
+        "que tu doives",
+        "qu'il doive",
+        "que nous devions",
+        "que vous deviez",
+        "qu'ils doivent"
       ]
     },
     "regarder": {
@@ -893,6 +1149,14 @@
         "nous regarderions",
         "vous regarderiez",
         "ils regarderaient"
+      ],
+      "subjonctif": [
+        "que je regarde",
+        "que tu regardes",
+        "qu'il regarde",
+        "que nous regardions",
+        "que vous regardiez",
+        "qu'ils regardent"
       ]
     },
     "ecouter": {
@@ -935,6 +1199,14 @@
         "nous ecouterions",
         "vous ecouteriez",
         "ils ecouteraient"
+      ],
+      "subjonctif": [
+        "que j'ecoute",
+        "que tu ecoutes",
+        "qu'il ecoute",
+        "que nous ecoutions",
+        "que vous ecoutiez",
+        "qu'ils ecoutent"
       ]
     },
     "donner": {
@@ -977,6 +1249,14 @@
         "nous donnerions",
         "vous donneriez",
         "ils donneraient"
+      ],
+      "subjonctif": [
+        "que je donne",
+        "que tu donnes",
+        "qu'il donne",
+        "que nous donnions",
+        "que vous donniez",
+        "qu'ils donnent"
       ]
     },
     "chercher": {
@@ -1019,6 +1299,14 @@
         "nous chercherions",
         "vous chercheriez",
         "ils chercheraient"
+      ],
+      "subjonctif": [
+        "que je cherche",
+        "que tu cherches",
+        "qu'il cherche",
+        "que nous cherchions",
+        "que vous cherchiez",
+        "qu'ils cherchent"
       ]
     },
     "trouver": {
@@ -1061,6 +1349,14 @@
         "nous trouverions",
         "vous trouveriez",
         "ils trouveraient"
+      ],
+      "subjonctif": [
+        "que je trouve",
+        "que tu trouves",
+        "qu'il trouve",
+        "que nous trouvions",
+        "que vous trouviez",
+        "qu'ils trouvent"
       ]
     },
     "lire": {
@@ -1103,6 +1399,14 @@
         "nous lirions",
         "vous liriez",
         "ils liraient"
+      ],
+      "subjonctif": [
+        "que je lise",
+        "que tu lises",
+        "qu'il lise",
+        "que nous lisions",
+        "que vous lisiez",
+        "qu'ils lisent"
       ]
     },
     "ecrire": {
@@ -1145,6 +1449,14 @@
         "nous ecririons",
         "vous ecririez",
         "ils ecriraient"
+      ],
+      "subjonctif": [
+        "que j'ecrive",
+        "que tu ecrives",
+        "qu'il ecrive",
+        "que nous ecrivions",
+        "que vous ecriviez",
+        "qu'ils ecrivent"
       ]
     },
     "comprendre": {
@@ -1187,6 +1499,14 @@
         "nous comprendrions",
         "vous comprendriez",
         "ils comprendraient"
+      ],
+      "subjonctif": [
+        "que je comprenne",
+        "que tu comprennes",
+        "qu'il comprenne",
+        "que nous comprenions",
+        "que vous compreniez",
+        "qu'ils comprennent"
       ]
     },
     "croire": {
@@ -1229,6 +1549,14 @@
         "nous croirions",
         "vous croiriez",
         "ils croiraient"
+      ],
+      "subjonctif": [
+        "que je croie",
+        "que tu croies",
+        "qu'il croie",
+        "que nous croyions",
+        "que vous croyiez",
+        "qu'ils croient"
       ]
     },
     "mettre": {
@@ -1271,6 +1599,14 @@
         "nous mettrions",
         "vous mettriez",
         "ils mettraient"
+      ],
+      "subjonctif": [
+        "que je mette",
+        "que tu mettes",
+        "qu'il mette",
+        "que nous mettions",
+        "que vous mettiez",
+        "qu'ils mettent"
       ]
     }
   }
